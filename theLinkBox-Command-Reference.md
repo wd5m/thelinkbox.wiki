@@ -1,43 +1,3 @@
-<!--
-<style type="text/css">
-body {
-	margin: 1em;
-}
-#toc_container {
-    background: #f9f9f9 none repeat scroll 0 0;
-    border: 1px solid #aaa;
-    display: table;
-    font-size: 95%;
-    margin-bottom: 1em;
-    padding: 20px;
-    width: auto;
-}
-
-.toc_title {
-    font-weight: 700;
-    text-align: center;
-}
-
-#toc_container li, #toc_container ul, #toc_container ul li{
-    list-style: outside none none !important;
-}
-.tonegen {
-	width: 95%;
-}
-.tonegen, .tonegen th, .tonegen td {
-	border-collapse: collapse;
-    	border: 1px solid #aaa;
-	padding: .25em;
-}
-.tonegen th {
-	text-align: left;
-	width: 8em;
-	vertical-align: top;
-}
-</style>
--->
-<body>
-<div align=right><form><input type=button value="Close Window" onClick={self.close();}></form></div>
 <h1>theLinkBox Command Help</h1>
 <p><strong>This is the command reference for the theLinkBox repeater controller and linking software <a href="http://cqinet.sourceforge.net/" target="_blank">theLinkBox a.k.a. TLB</a>.  These may be sent to the tlb server via the tlbcmd program or in chat text after authenticating. This document content comes from the tlb README and source files.</strong>
 
@@ -817,5 +777,3 @@ if available.  If the transmitter offset is not specified it defaults to
 0 (simplex).  If the transmitter tone is not specified it defaults to 
 disabled. If the receiver tone is not specified it defaults to carrier 
 squelch.
-
-</body></html>
