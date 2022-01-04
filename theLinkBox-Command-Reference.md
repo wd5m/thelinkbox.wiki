@@ -1,4 +1,4 @@
-<p><strong>This is the command reference for the theLinkBox repeater controller and linking software <a href="http://cqinet.sourceforge.net/" target="_blank">theLinkBox a.k.a. TLB</a>.  These may be sent to the tlb server via the tlbcmd program or in chat text after authenticating. This document content comes from the tlb README and source files.</strong>
+<p><strong>This is the command reference for the theLinkBox repeater controller and linking software <a href="http://cqinet.sourceforge.net/" target="_blank">theLinkBox a.k.a. TLB</a>.  These commands may be sent to the tlb server via the tlbcmd program or in chat text after authenticating. This document content comes from the tlb README and source files.</strong>
 
 <div id="toc_container">
 <p class="toc_title">Contents</p>
