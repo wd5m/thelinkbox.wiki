@@ -1,6 +1,3 @@
-<html><head>
-<title>theLinkBox tlbcmd Reference</title>
-<meta author="WD5M">
 <style type="text/css">
 body {
 	margin: 1em;
@@ -37,7 +34,6 @@ body {
 	vertical-align: top;
 }
 </style>
-</head>
 <body>
 <div align=right><form><input type=button value="Close Window" onClick={self.close();}></form></div>
 <h1>theLinkBox Command Help</h1>
