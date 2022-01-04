@@ -2,10 +2,11 @@
 
 <div id="toc_container">
 <p class="toc_title">Contents</p>
+[.about]
 <ul class="toc_list">
 	<li><a href="#User_Commands">User Commands</a>
 	<ul>
-		<li><a href="#.about">".about &lt;callsign&gt;"</a></li>
+		<li>[.about]</li>
 		<li><a href="#.help">".help" and ".?"</a></li>
 		<li><a href="#.list">".list"</a> (not available on all conferences)</li>
 		<li><a href="#.lookup">".lookup &lt;callsign&gt;"</a></li>
@@ -89,7 +90,7 @@ User Commands<br>
 
 <p>Commands may be abbreviated to the shortest length that is still unique.  For example ".stat", ".sta", and ".st" are valid abbreviations for the ".stats" command, but not ".s" since there are two commands that start with the letter 's' (.stats and .sysop).
 
-<p id=".about"><strong>".about &lt;callsign&gt;"</strong>
+[.about]: <p><strong>".about &lt;callsign&gt;"</strong>
 <p>Show information about specified station, as provided by that station's EchoLink information file.
 
 <p id=".help"><strong>".help" and ".?"</strong>
