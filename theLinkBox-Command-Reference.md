@@ -1,13 +1,14 @@
 This is the command reference for the theLinkBox repeater controller and linking software theLinkBox a.k.a. TLB. These may be sent to the tlb server via the tlbcmd program or in chat text after authenticating. This document content comes from the tlb README and source files.
 
 ## Contents
+
 <!--ToC-->
   * [Contents](#contents)
   * [User Commands](#user-commands)
-    * [.about](#about-)
+    * [.about <callsign>](#about-callsign)
     * [.help" and ".?](#help-and-)
     * [.list (not available on all conferences)](#list-not-available-on-all-conferences)
-    * [.lookup](#lookup-)
+    * [.lookup <callsign>](#lookup-callsign)
     * [.play <bulletin #>](#play-bulletin-)
     * [.stop (not available on all conferences)](#stop-not-available-on-all-conferences)
     * [.showip](#showip)
@@ -18,75 +19,75 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.version](#version)
     * [.test (not available on all conferences)](#test-not-available-on-all-conferences)
   * [Sysop Commands](#sysop-commands)
-    * [.sysop](#sysop-)
+    * [.sysop <password>](#sysop-password)
     * [.admins](#admins)
     * [.busy [on | off | status]](#busy-on--off--status)
     * [.connect [-a] [-f] [-m] [-n] [-p <port#>] [-s] [-r] [-7] <callsign/ip addr> [description]](#connect--a--f--m--n--p-port--s--r--7-callsignip-addr-description)
-    * [.disconnect | ALL | LAST | .](#disconnect---all--last--)
-    * [.link [-m] [-p] [ ...]](#link--m--p---)
+    * [.disconnect <station> | ALL | LAST | .](#disconnect-station--all--last--)
+    * [.link [-m] [-p] <destination> [<source> ...]](#link--m--p-destination-source-)
     * [.link](#link)
     * [.unlink](#unlink)
-    * [.port []](#port-)
+    * [.port [<port name>]](#port-port-name)
     * [.lurk](#lurk-1)
     * [.message [message text]](#message-message-text)
-    * [.monitor [disable]](#monitor-disable-)
+    * [.monitor [disable] <callsign>](#monitor-disable-callsign)
     * [.mute](#mute)
     * [.mute chat .unmute chat](#mute-chat-unmute-chat)
-    * [.pausetime .pausetime](#pausetime-pausetime-)
-    * [.play4 [-f] [-i] [displayed name]](#play4--f--i--displayed-name)
-    * [.play4 -u](#play4--u--)
+    * [.pausetime .pausetime <time constant>](#pausetime-pausetime-time-constant)
+    * [.play4 [-f] [-i] <filename> [displayed name]](#play4--f--i-filename-displayed-name)
+    * [.play4 -u <user> <filename>](#play4--u-user-filename)
     * [.users](#users)
     * [.belchfilter](#belchfilter)
-    * [.belchfilter](#belchfilter-)
+    * [.belchfilter <time constant>](#belchfilter-time-constant)
   * [Administrator Commands](#administrator-commands)
-    * [.admin](#admin-)
-    * [.allow add [<IP Address / hostname>]](#allow-add--ip-address--hostname)
-    * [.allow delete](#allow-delete-)
+    * [.admin <password>](#admin-password)
+    * [.allow add <callsign> [<IP Address / hostname>]](#allow-add-callsign-ip-address--hostname)
+    * [.allow delete <callsign>](#allow-delete-callsign)
     * [.allow list](#allow-list)
     * [.dns list](#dns-list)
     * [.dns refresh](#dns-refresh)
-    * [.quote](#quote-)
+    * [.quote <command line>](#quote-command-line)
     * [.quickexit](#quickexit)
-    * [.record](#record-)
+    * [.record \<filename\>](#record-filename)
     * [.record stop](#record-stop)
     * [.refresh](#refresh)
     * [.rehash](#rehash)
-    * [.set](#set-)
-    * [.set =](#set---)
+    * [.set \<variable\>](#set-variable)
+    * [.set \<variable\> = \<value\>](#set-variable--value)
     * [.shutdown](#shutdown)
-    * [.list add](#list-add--)
+    * [.list add <filename> <description>](#list-add-filename-description)
     * [.list](#list)
-    * [.list delete](#list-delete-)
-    * [.kick](#kick-)
-    * [.ban add [IP Address/HostName]](#ban-add--ip-addresshostname)
+    * [.list delete <filename>](#list-delete-filename)
+    * [.kick <callsign>](#kick-callsign)
+    * [.ban add <callsign> [IP Address/HostName]](#ban-add-callsign-ip-addresshostname)
     * [.ban list](#ban-list)
-    * [.ban delete](#ban-delete-)
+    * [.ban delete <callsign>](#ban-delete-callsign)
     * [.info [Info field text]](#info-info-field-text)
   * [Script Commands](#script-commands)
     * [.chat [on | off]](#chat-on--off)
 * [TLB README](#tlb-readme)
   * [Commands](#commands)
-    * [.dtmfdecode](#dtmfdecode-)
+    * [.dtmfdecode <command>](#dtmfdecode-command)
     * [.id](#id)
-    * [.link [-m] [-p] [ ...]](#link--m--p----1)
+    * [.link [-m] [-p] <destination> [<source> ...]](#link--m--p-destination-source--1)
     * [.link](#link-1)
     * [.unlink](#unlink-1)
-    * [.pcm record](#pcm-record-)
-    * [.pcm close](#pcm-close-)
+    * [.pcm record <test point>](#pcm-record-test-point)
+    * [.pcm close <test point>](#pcm-close-test-point)
     * [.pcm ?](#pcm-)
-    * [.script](#script-)
+    * [.script <path>](#script-path)
     * [.sendbeacon [-a] [-x]](#sendbeacon--a--x)
     * [.shutup](#shutup)
-    * [.say [-c] [-s]](#say--c--s-)
-    * [.say [-c]](#say--c-)
+    * [.say [-c] [-s] <text phrase>](#say--c--s-text-phrase)
+    * [.say [-c] <wavefile>](#say--c-wavefile)
     * [.sweep](#sweep)
     * [.tonegen](#tonegen)
-    * [.port []](#port--1)
-    * [.rxfrequency](#rxfrequency-)
-    * [.txoffset](#txoffset-)
+    * [.port [<port name>]](#port-port-name-1)
+    * [.rxfrequency <frequency>](#rxfrequency-frequency)
+    * [.txoffset <transmitter offset from receiver frequency>](#txoffset-transmitter-offset-from-receiver-frequency)
     * [.rxtone](#rxtone)
-    * [.txtone](#txtone-)
-    * [.frequency [ [, [, [,]]]]](#frequency----)
+    * [.txtone <ctcss tone frequency>](#txtone-ctcss-tone-frequency)
+    * [.frequency [<rx frequency> [,<tx offset> [,<tx tone> [,<rx tone>]]]]](#frequency-rx-frequency-tx-offset-tx-tone-rx-tone)
  
 (This ToC is generated by [ToC Generator Script](https://gist.github.com/piroor/14e42c7eeb876ab71e3202dabcd0ee9e#file-toc-js))
 <!--/ToC-->
@@ -97,7 +98,7 @@ A few commands are available to users that are unique to theBridge. Commands are
 
 Commands may be abbreviated to the shortest length that is still unique. For example ".stat", ".sta", and ".st" are valid abbreviations for the ".stats" command, but not ".s" since there are two commands that start with the letter 's' (.stats and .sysop).
 
-### .about <callsign>
+### .about \<callsign\>
 
 Show information about specified station, as provided by that station's EchoLink information file.
 
@@ -109,18 +110,18 @@ This command does much as you would guess, it lists the available commands.
 
 This command lists any bulletins or recorded nets that may be available to be played back.
 
-### .lookup <callsign>
+### .lookup \<callsign\>
 
 This commands displays the node number, Qth and busy status for a specified station. The station must be online or have been online recently for the information to be available.
 
-### .play <bulletin #>  
+### .play \<bulletin #\>  
 ### .stop (not available on all conferences)
 
 This command starts playing the selected bulletin or recording. Any text messages that were sent during a net are also replayed sent. While you are in playback mode you will not be listed on the station list of theBridge and you will not receive any live conference traffic, voice or text. To end the playback enter the .stop command or simply disconnect.
 
 ### .showip
 
-This command dumps the user list with IP addresses. Format: <callsign> <tab> <IP address> <tab> <'S' | 'R' | 'E'><eol> The list is terminate by a blank line. The final character indicates the users protocol, SpeakFreely, RTP, or EchoLink. The callsign field will also contain the user's IP address if the protocol does not provide a callsign.
+This command dumps the user list with IP addresses. Format: \<callsign\> \<tab\> \<IP address\> \<tab\> \<'S' | 'R' | 'E'\>\<eol\> The list is terminate by a blank line. The final character indicates the users protocol, SpeakFreely, RTP, or EchoLink. The callsign field will also contain the user's IP address if the protocol does not provide a callsign.
 
 ### .stats
 
@@ -147,7 +148,7 @@ Note: The UDP protocol used for conferencing is not 100% reliable, the ".test" c
 
 ## Sysop Commands
 
-### .sysop <password>
+### .sysop \<password\>
 
 None of the sysop commands are available until you identify yourself as an sysop by using the .sysop command and supplying the sysop's password. Additionally sysop's are allowed to transmit during the pausetime to give them slightly higher priority on the channel than normal users.
 
@@ -165,8 +166,8 @@ This command simply lists the users who are logged in as administrators or sysop
 
 This command controls the conference's busy status. The conference's busy status is listed in the station directory, additionally connection requests from new stations are refused when the conference is busy. The status option allows a conference to indicate that it is busy to the directory servers, but actually continue to accept connections for special purposes.
 
-### .connect [-a] [-f] [-m] [-n] [-p <port#>] [-s] [-r] [-7] <callsign/ip addr> [description]  
-### .disconnect <station> | ALL | LAST | .
+### .connect [-a] [-f] [-m] [-n] [-p \<port#\>] [-s] [-r] [-7] \<callsign/ip addr\> [description]  
+### .disconnect \<station\> | ALL | LAST | .
 
 These commands allow conference rooms to be linked to increase the capacity beyond what is available on a single server. The .connect command will accept either a station callsign, conference ID, or IP address.
 
@@ -193,11 +194,11 @@ LAST: on the ".disconnect" just disconnects the last station that connected leav
 
 The station that's currently talking may be specified by a dot "." character to save typing the entire callsign.
 
-### .link [-m] [-p] <destination> [<source> ...]
+### .link [-m] [-p] \<destination\> [\<source\> ...]
 
 The link command is used to connect nodes (RF ports and VoIP connections) together. Each linkage is bidirectional unless the -m (monitor) switch is used. For example if the system is a remote base and port "440" is it's input and port "144" is the remote 2 meter radio the command ".link -m 440 144" would put the remote base into 2 meter monitor mode. i.e. traffic on 2 meters would be repeated to 440, but traffic on 440 would not be repeated to 2 meters. The command ".link 440 144" would put the remote base into 2 meter transceive.
 
-The -p command line switch specifies a permanent link. Permanent links are not unlinked by .unlink all, .unlink rf, .unlink voip, or .unlink <port> commands. The link can only be removed by an explicit .unlink command that specifies both ports.
+The -p command line switch specifies a permanent link. Permanent links are not unlinked by .unlink all, .unlink rf, .unlink voip, or .unlink \<port\> commands. The link can only be removed by an explicit .unlink command that specifies both ports.
 
 The link command can also be used to link VoIP connections to RF ports. For example to link an *EXISTING* VoIP connection from W1AW to the "440" port: .link w1aw 440 (or .link 440 w1aw). VoIP connections are created when a remote node connects to our node or by use of the .connect command.
 
@@ -209,28 +210,28 @@ To generate a list of current port linkages run the .link command without argume
 .unlink all  
 .unlink rf  
 .unlink voip  
-.unlink <destination> [<source>...]
+.unlink \<destination\> [\<source\>...]
 
 The unlink command is (much a you might expect) the reverse of the .link command, it desolves links established with the .link command. The "all" argument removes all links between both ports and VoIP connections. The "rf" argument removes all links between RF ports, but leaves links between ports and Voip connections intact. The "voip" argument removes all links between ports and Voip connects, but leaves links between ports intact. If the argument is a single node name then all links to that node are desolved. Finally specific links can be desolved by specifing both the destination and source names.
 
-### .port [<port name>]
+### .port [\<port name\>]
 
 The .port command selects the active port for commands such as .id, .say, .tonegen, etc. When run without arguments the .port lists all ports with current port status. For example:
 
-tlb> port  
+tlb\> port  
 Available ports:  
   144 Rx  
-> 440 Tx  
+\> 440 Tx  
   WR7NV-R  
-tlb>  
+tlb\>  
 
-This shows that port "144" is receiving a signal and the port "440" is transmitting. Additionally the '>' character displayed in front of the 440 port indicates that it is the port currently selected for control.
+This shows that port "144" is receiving a signal and the port "440" is transmitting. Additionally the '\>' character displayed in front of the 440 port indicates that it is the port currently selected for control.
 
 ### .lurk  
 .lurk disable  
 .lurk enable  
-.lurk <callsign>  
-.delurk <callsign>
+.lurk \<callsign\>  
+.delurk \<callsign\>
 
 Lurking is one of my personal favorite capabilities of theBridge, infact it was the first command. However not everyone shares my opinion. The ability to disable lurking has been the most requested feature. The disable option disables (duh!) the ability for stations to "lurk", the enable option restores the capability. By default lurking is enabled. Stations attempting to lurk when lurking is disabled will be sent a messages informing them that the lurking feature has been disabled.
 
@@ -242,16 +243,16 @@ This command may be used by the scripting interface to send text messages to con
 
 Sysops and admins can prevent individual chat message from being sent to normal users by starting the message with a semicolon (';'). Sysops and admins can also prevent individual chat message from being sent to normal users and sysops by starting the message with a comma (','). Neither of these characters have any special significance when sent by a normal user.
 
-### .monitor [disable] <callsign>
+### .monitor [disable] \<callsign\>
 
 This command allows you to put a station in to a talk only mode. This command is basically the opposite of the ".mute" command, the monitored client can talk, but not listen. This is useful in certain (unusual) situations such as the recent shuttle disaster when you want to listen to a conference, but while ensuring local traffic does not interrupt it.
 
 The disable option is used to return a station to full transceive operation.
 
 ### .mute  
-.mute <-p> .  
-.mute <callsign> [<callsign> ...]  
-.unmute <-p> <callsign> [<callsign...]  
+.mute \<-p\> .  
+.mute \<callsign\> [\<callsign\> ...]  
+.unmute \<-p\> \<callsign\> [\<callsign...]  
 
 This command allows you to put a station into a listen only mode. This command is particularly useful during nets to prevent repeater IDs, courtesy tones, and confused users from interrupting a net out of turn. The .mute command takes effect immediately and remains in effect as long as the station remains logged in or until it is canceled by the .unmute command.
 
@@ -291,13 +292,13 @@ These are additive, if you mute conferences in one command and then mute rf user
 
 This commands allows a sysop to control if text messages are sent to him. The command affects the sysop issuing the command only, text messages continue to be forwarded to other users. This command is useful for net control stations who are trying to read the user list while a lively off topic QSO is going on the background in text mode.
 
-### .pausetime .pausetime <time constant>
+### .pausetime .pausetime \<time constant\>
 
 This command allows the configuration variable PauseTime to be adjusted as needed during normal operation. The PauseTime variable sets the minimum gap between transmissions on the conference. Stations who jump in before the minimum time has elapsed will be sent a warning message and will not be repeated until the minimum pause time has elapsed.
 
 This parameter may help prevent repeater "bouncing" that occurs when multiple repeaters or link stations are logged into a conference room with poor operating parameters. It will also ensure that there's a break between transmissions to allow simplex links to leave the conference.
 
-### .play4 [-f] [-i] <filename> [displayed name]
+### .play4 [-f] [-i] \<filename\> [displayed name]
 
 This command allows a recording file to be played all users. When the file is played for all users an optional description may be entered which will appear on the station list as the "station" talking. If the description is omitted the "station" will be shown as "QST". The timing of the playback is controlled by the same configuration file variables as the .play command.
 
@@ -307,13 +308,13 @@ These flags provide the ability for scripts to do things such as automatically p
 
 A less driven conference operator might simply use the -i command to play the bulletin as soon as the conference becomes free after the appointed time. This would allow QSOs to finish naturally before begining a playback.
 
-### .play4 -u <user> <filename>
+### .play4 -u \<user\> \<filename\>
 
 This variation of play4 command allows a recording to be played for a specifc user.
 
 ### .users   
 .users ?  
-.users <-b> <-c> <-t>  
+.users \<-b\> \<-c\> \<-t\>  
 
 The .users command lists the callsign of all conference users in order of login along with their attributes. This command is particularly useful for net control operators by enabling them to see more stations than will fit in the EchoLink client's info window.
 
@@ -346,7 +347,7 @@ x	not currently active in the conference.
 !	an old version of theBridge which sent SDES packets containing a private "txt" extension field.  
 
 ### .belchfilter  
-### .belchfilter <time constant>
+### .belchfilter \<time constant\>
 
 This command allows the configuration variable BelchTime to be adjusted as needed during normal operation. The BelchTime variable sets the minimum transmission time for -R and -L station before their audio is passed.
 
@@ -354,7 +355,7 @@ This parameter may help prevent repeater "bouncing" that occurs when multiple re
 
 ## Administrator Commands
 
-### .admin <password>
+### .admin \<password\>
 
 None of the administrator commands are available until you identify yourself as an administrator by using the .admin command and supplying the administrator's password. When using this command please *make* sure that you enter the leading '.' and start the command at the beginning of the line, otherwise you may send the administrator's password to everyone logged into the conference!
 
@@ -364,11 +365,11 @@ An administrator automatically has access to all sysop commands, there is no nee
 
 Sysops are typically net control operators, administrator's are typically node owners.
 
-### .allow add <callsign> [<IP Address / hostname>]
+### .allow add \<callsign\> [\<IP Address / hostname\>]
 
 This command adds a new station to the access control list. This command is typically used to add stations to private conferences.
 
-### .allow delete <callsign>
+### .allow delete \<callsign\>
 
 This command removes a station from the access control list.
 
@@ -384,7 +385,7 @@ This commands displays the entries in the domain name system (DNS) cache. The DN
 
 This command forces the contents of the DNS cache to be updated. By default the DNS cache is updated every 15 minutes. Forcing an update can help correct problems caused by hostnames entries in the ACL which are tied to dynamic IP addresses.
 
-### .quote <command line>
+### .quote \<command line\>
 
 The quote command allows a sysop to send a command to all linked conferences. For example a sysop on one conference can mute a station on another conference by entering ".quote .mute w1abc". Note that since the command is set to *all* linked conferences an error message "w1abc not found" will be generated by
 
@@ -392,7 +393,7 @@ The quote command allows a sysop to send a command to all linked conferences. Fo
 
 This command caused theBridge to exit without logging out of the EchoLink directory servers. This may be useful when there are communications problems or under other special situations. Normally the ".shutdown" command should be used instead. This command was formally known as .quit, but that caused accidents.
 
-### .record <filename>  
+### .record \<filename\>  
 ### .record stop
 
 This command starts recording all conference bridge traffic to disk for latter playback. Traffic recorded includes all conference audio *and* text messages. Test sessions and commands sent to theBridge are not recorded. The recording file grows at approximately 129000 bytes a minute while someone is talking. The gaps between transmissions are not recorded and do not consume disk space. To end the recording enter ".record stop". Make a note of the filename you use when recording, you will need it later. Recordings are not available for playback by users until you explicitly add them to the list of available bulletins.
@@ -405,8 +406,8 @@ This command causes theBridge to download an update to the in memory (and on dis
 
 This command causes theBridge to re-read it's configuration file. This allows changes to be made to the configuration without having to restart the server.
 
-### .set <variable>  
-### .set <variable> = <value>
+### .set \<variable\>  
+### .set \<variable\> = \<value\>
 
 This command allows the administrator to view and set configuration file variables interactively. Most, but not all, variables may be set by this command. Since the configuration file is not updated by this command any changes will be lost when theBridge is restarted.
 
@@ -414,7 +415,7 @@ This command allows the administrator to view and set configuration file variabl
 
 This command causes theBridge to logout of the EchoLink directory servers and then exit.
 
-### .list add <filename> <description>
+### .list add \<filename\> \<description\>
 
 Once a recording has been made it may be made available for user playback by adding it to the bulletin list. Users select bulletins by description, they never see the filename. This provides the ability to change the file that is played back without changing the description. For example a description of "Last week's net" could be updated weekly to point to a new recording while keeping an archive of older nets.
 
@@ -422,15 +423,15 @@ Once a recording has been made it may be made available for user playback by add
 
 When in logged in as an administrator the .list command shows the filename corresponding to the description at the beginning of the line. This is useful for those of us with short memories when using the next command.
 
-### .list delete <filename>
+### .list delete \<filename\>
 
 As you might expect this removes a bulletin from the list.
 
-### .kick <callsign>
+### .kick \<callsign\>
 
 This command terminates a users connection immediately. This command is useful when you want to disconnect a station completely. For example a link or repeater station has been connected to the conference for a long period of time and appears to be unattended and a long net is about to start on the conference. It might be considered a courtesy to dump such connections rather than sending tons of undesired traffic out on the airwaves. The .kick command has no lasting effect, the kicked station is free to reconnect immediately after being kicked. In our example this would indicate an active interest in the net from someone associated with the link or repeater.
 
-### .ban add <callsign> [IP Address/HostName]
+### .ban add \<callsign\> [IP Address/HostName]
 
 If the previous commands were insufficient to correct a problem then the .ban command can be used to add a station to the banned list. Unlike the previous commands the banned list is persistent across connections as well as system reboots. A banned station cannot even connect to theBridge. Note: Stations are banned independently of station type, i.e. if W1AW is banned (what not a league supporter?); W1AW-L and W1AW-R are also banned.
 
@@ -440,7 +441,7 @@ Additionally stations may be banned by *both* callsign and IP address if desired
 
 This lists the current rogues' gallery of banned stations.
 
-### .ban delete <callsign>
+### .ban delete \<callsign\>
 
 Well they finally fixed their repeater, it's about time! This command removes a station from the banned list.
 
@@ -464,7 +465,7 @@ Since thelinkbox is based on thebridge conference server all of the command for 
 
 A few commands are unique to thelinkbox, only those commands are documented here. Most commands are applied to the current port which is selected by setting the port. (.port 2).
 
-### .dtmfdecode <command>
+### .dtmfdecode \<command\>
 
 The .dtmfdecode command allows a specified command to be interpreted as if it were entered by the RF user.
 
@@ -472,11 +473,11 @@ The .dtmfdecode command allows a specified command to be interpreted as if it we
 
 The .id command forces the nodes ID to be sent.
 
-### .link [-m] [-p] <destination> [<source> ...]
+### .link [-m] [-p] \<destination\> [\<source\> ...]
 
 The link command is used to connect nodes (RF ports and VoIP connections) together. Each linkage is bidirectional unless the -m (monitor) switch is used. For example if the system is a remote base and port "440" is it's input and port "144" is the remote 2 meter radio the command ".link -m 440 144" would put the remote base into 2 meter monitor mode. i.e. traffic on 2 meters would be repeated to 440, but traffic on 440 would not be repeated to 2 meters. The command ".link 440 144" would put the remote base into 2 meter transceive.
 
-The -p command line switch specifies a permanent link. Permanent links are not unlinked by .unlink all, .unlink rf, .unlink voip, or .unlink <port> commands. The link can only be removed by an explicit .unlink command that specifies both ports.
+The -p command line switch specifies a permanent link. Permanent links are not unlinked by .unlink all, .unlink rf, .unlink voip, or .unlink \<port\> commands. The link can only be removed by an explicit .unlink command that specifies both ports.
 
 The link command can also be used to link VoIP connections to RF ports. For example to link an *EXISTING* VoIP connection from W1AW to the "440" port: .link w1aw 440 (or .link 440 w1aw). VoIP connections are created when a remote node connects to our node or by use of the .connect command.
 
@@ -488,17 +489,17 @@ To generate a list of current port linkages run the .link command without argume
 .unlink all  
 .unlink rf  
 .unlink voip  
-.unlink <destination> [<source>...]
+.unlink \<destination\> [\<source\>...]
 
 The unlink command is (much a you might expect) the reverse of the .link command, it desolves links established with the .link command. The "all" argument removes all links between both ports and VoIP connections. The "rf" argument removes all links between RF ports, but leaves links between ports and Voip connections intact. The "voip" argument removes all links between ports and Voip connects, but leaves links between ports intact. If the argument is a single node name then all links to that node are desolved. Finally specific links can be desolved by specifing both the destination and source names.
 
-### .pcm record <test point>  
-### .pcm close <test point>  
+### .pcm record \<test point\>  
+### .pcm close \<test point\>  
 ### .pcm ?
 
 The .pcm command allows raw PCM data from various points in the signal path for the current port to be saved to disk. This command is primarily an debug aid. When the .pcm command is run with a "?" argument a list of available test points is displayed.
 
-### .script <path>
+### .script \<path\>
 
 The .script command allows any program or script to be executed. This command is only available for use by the DTMF command parser. This provides a very powerful way to extend the functionality of thelinkbox by the addition of user programs.
 
@@ -514,55 +515,55 @@ The -a switch forces an status update to be sent to the APRS-IS system if APRS-I
 
 The .shutup command kills any announcements for the RF user that are queued.
 
-### .say [-c] [-s] <text phrase>  
-### .say [-c] <wavefile>
+### .say [-c] [-s] \<text phrase\>  
+### .say [-c] \<wavefile\>
 
 The .say command generates audio for the currently selected port. If thelinkbox has been configured to use an external voice synthesizer then any text phrase is may be used. If the linkbox is not configured to use a voice synthesizer then thelinkbox attempts to find prerecorded PCM audio files containing audio matching the requested phrase.
 
 The -c option specifies to wait for an TBD_SAY_COMPLETE to be returned before exiting.
 
-The -s option specifies that the <text phrase> should be treated as a callsign i.e. spelled out rather than spoken.
+The -s option specifies that the \<text phrase\> should be treated as a callsign i.e. spelled out rather than spoken.
 
 ### .sweep  
-.sweep <frequency>  
-.sweep <frequency> <end frequency>  
-.sweep <frequency> <end frequency> <sweep time>  
-.sweep <frequency> <end frequency> <sweep time> <number of sweeps>  
-.sweep <frequency> <end frequency> <sweep time> <number of sweeps> <level>  
+.sweep \<frequency\>  
+.sweep \<frequency\> \<end frequency\>  
+.sweep \<frequency\> \<end frequency\> \<sweep time\>  
+.sweep \<frequency\> \<end frequency\> \<sweep time\> \<number of sweeps\>  
+.sweep \<frequency\> \<end frequency\> \<sweep time\> \<number of sweeps\> \<level\>  
 
 The .sweep command is used to generate an audio test tone or audio frequency sweep for testing transmit level on an RF port. The level is the maximum value of the generated PCM wave so it has the range of 0 to 32768. We (the VoIP community) badly need to coordinate on what constitutes 100% modulation. If there is a standard I'm unaware of it.
 
 ### .tonegen
 
-.tonegen [ID <id> ] [TF1 <freq> [EF1 <freq>]] [TL <level>] [TF2 <freq>] [TL2 <level>] DUR <duration> [RPT <count>] : ...
+.tonegen [ID \<id\> ] [TF1 \<freq\> [EF1 \<freq\>]] [TL \<level\>] [TF2 \<freq\>] [TL2 \<level\>] DUR \<duration\> [RPT \<count\>] : ...
 
-.tonegen [ID <id> ] [TF1 <freq>] [TL <level>] [WPM <speed> ] CW <cw message>:
+.tonegen [ID \<id\> ] [TF1 \<freq\>] [TL \<level\>] [WPM \<speed\> ] CW \<cw message\>:
 
-.tonegen [ID <id> ] [TL <row level>] [TL2 <column level> ] [DUR <active time>] [PAUSE <pause time>] DTMF <dtmf buttons> :
+.tonegen [ID \<id\> ] [TL \<row level\>] [TL2 \<column level\> ] [DUR \<active time\>] [PAUSE \<pause time\>] DTMF \<dtmf buttons\> :
 
-.tonegen [ID <id> ] FILE <path to file>:
+.tonegen [ID \<id\> ] FILE \<path to file\>:
 
-.tonegen [ID <id> ] AX25 <packet data>:
+.tonegen [ID \<id\> ] AX25 \<packet data\>:
 
-.tonegen #<id>
+.tonegen #\<id\>
 
-.tongen !<id>
+.tongen !\<id\>
 
-ID <number>	Assign a reference number the tone for future reference.  
-TF1 <freq>	Set Tone 1 frequency, 0 = no tone  
-EF1 <freq>	Set Tone 1 end frequency for sweeps (starts at TF1)  
-TL <level>	Set Tone 1 and 2 level  
-TF2 <freq>	Set Tone 2 frequency, 0 = no tone  
-TL2 <level>	Set Tone 2 level  
-DUR <duration>	duration of tone segment or the DTMF digit active time in milliseconds.  
-PAUSE <time>	The amount of silence in milliseconds between DTMF digits.  
-WPM <speed>	Set speed of CW message in words per minute.  
-CW <cw msg>	Send specified message in morse code at speed specified by WPM using a tone frequency specified by TF1 and tone level specified by TL.  
-DTMF <dtmf>	Send DTMF tones <dtmf> with tone level specified by TL and TL2, active duration specified by DUR and interadigit time specified by PAUSE. If DUR is not specified the active duration is defined by the configuration file variable DtmfEncodeDuration. If PAUSE is not specified the intradigit time is defined by the configuration file variable DtmfEncodePause.  
-#<id>	Play saved ToneSpec <id> which was previously stored by the tonespec configuration variable.  
-!<id>	Cancel ToneSpec <id> if it is running  
+ID \<number\>	Assign a reference number the tone for future reference.  
+TF1 \<freq\>	Set Tone 1 frequency, 0 = no tone  
+EF1 \<freq\>	Set Tone 1 end frequency for sweeps (starts at TF1)  
+TL \<level\>	Set Tone 1 and 2 level  
+TF2 \<freq\>	Set Tone 2 frequency, 0 = no tone  
+TL2 \<level\>	Set Tone 2 level  
+DUR \<duration\>	duration of tone segment or the DTMF digit active time in milliseconds.  
+PAUSE \<time\>	The amount of silence in milliseconds between DTMF digits.  
+WPM \<speed\>	Set speed of CW message in words per minute.  
+CW \<cw msg\>	Send specified message in morse code at speed specified by WPM using a tone frequency specified by TF1 and tone level specified by TL.  
+DTMF \<dtmf\>	Send DTMF tones \<dtmf\> with tone level specified by TL and TL2, active duration specified by DUR and interadigit time specified by PAUSE. If DUR is not specified the active duration is defined by the configuration file variable DtmfEncodeDuration. If PAUSE is not specified the intradigit time is defined by the configuration file variable DtmfEncodePause.  
+#\<id\>	Play saved ToneSpec \<id\> which was previously stored by the tonespec configuration variable.  
+!\<id\>	Cancel ToneSpec \<id\> if it is running  
 FILE path	Tone segment is contents of specified 8 Khz wav file.  
-RPT <count>	repeat pattern from the beginning or last rpt count times.  
+RPT \<count\>	repeat pattern from the beginning or last rpt count times.  
 The .tonegen command is used to generate tones for various purposes such as courtesy tones, command  acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.  
 
 Tone specifications can be stored for future use by providing an ID field and assigning them to the ToneSpec configuration file variable. Stored tones can be played back by referencing the ID for example .tonegen #123. Additionally many internal events may automatically trigger tones which are assigned to the event. Tones that are assigned IDs may also be cancelled before they complete by referencing the ID. For example ".tonegen !123".
@@ -575,45 +576,45 @@ Tone frequencies are set to zero after each segment is generated, but tone level
 
 In a DTMF string one or more '+' character may be used to extend the duration of the next digit. For example +++*1234 = generates a '*' digit with 4 times the normal duration and before generating 1234 with the normal timings. The default DTMF digit timings are defines by the DtmfEncodeDuration and DtmfEncodePause configuration variables. The default timings may be overidden by specifying a DUR and/or PAUSE in the tone spec.
 
-For the AX25 "tone" <packet data> is text used to generated a 1200 baud AFSK AX.25 UI frame in the following format:
+For the AX25 "tone" \<packet data\> is text used to generated a 1200 baud AFSK AX.25 UI frame in the following format:
 
-<From Callsign> ">" <To Callsign> [,<Digitpeater Callsign>] " " <packet text>
-
-For example:
-
-W1AW>QST Code practice tonight at 11:00 on 146.52. The TL parameter may be used to adjust the amplitude of the generated AFSK tones. By default the tone level is set by the port configuration variable Ax25ToneLevel of the currently selected port.
-
-For the AX25 "tone" <packet data> is text used to generated a 1200 baud AFSK AX.25 UI frame in the following format:
-
-<From Callsign> ">" <To Callsign> [,<Digitpeater Callsign>] " " <packet text>
+\<From Callsign\> "\>" \<To Callsign\> [,\<Digitpeater Callsign\>] " " \<packet text\>
 
 For example:
 
-W1AW>QST Code practice tonight at 11:00 on 146.52. The TL parameter may be used to adjust the amplitude of the generated AFSK tones. By default the tone level is set by the port configuration variable Ax25ToneLevel of the currently selected port.
+W1AW\>QST Code practice tonight at 11:00 on 146.52. The TL parameter may be used to adjust the amplitude of the generated AFSK tones. By default the tone level is set by the port configuration variable Ax25ToneLevel of the currently selected port.
 
-### .port [<port name>]
+For the AX25 "tone" \<packet data\> is text used to generated a 1200 baud AFSK AX.25 UI frame in the following format:
+
+\<From Callsign\> "\>" \<To Callsign\> [,\<Digitpeater Callsign\>] " " \<packet text\>
+
+For example:
+
+W1AW\>QST Code practice tonight at 11:00 on 146.52. The TL parameter may be used to adjust the amplitude of the generated AFSK tones. By default the tone level is set by the port configuration variable Ax25ToneLevel of the currently selected port.
+
+### .port [\<port name\>]
 
 The .port command selects the active port for commands such as .id, .say, .tonegen, etc. When run without arguments the .port lists all ports with current port status. For example:
 
-tlb> port  
+tlb\> port  
 Available ports:  
   144 Rx  
-> 440 Tx  
+\> 440 Tx  
   WR7NV-R  
-tlb>
+tlb\>
 
-This shows that port "144" is receiving a signal and the port "440" is transmitting. Additionally the '>' character displayed in front of the 440 port indicates that it is the port currently selected for control.
+This shows that port "144" is receiving a signal and the port "440" is transmitting. Additionally the '\>' character displayed in front of the 440 port indicates that it is the port currently selected for control.
 
-### .rxfrequency <frequency>
+### .rxfrequency \<frequency\>
 
 This command sets the frequency of the receiver of the selected port if frequency control is supported by the hardware. The frequency is specified in Mhz (146.52).
 
-### .txoffset <transmitter offset from receiver frequency>
+### .txoffset \<transmitter offset from receiver frequency\>
 
 This command sets the transmitter's frequency in relationship to the receiver's frequency. The offset is specified in Mhz (-.600). Changing .rxfrequency does not effect the transmitter offset.
 
 ### .rxtone  
-.rxtone <ctcss tone frequency>  
+.rxtone \<ctcss tone frequency\>  
 .rxtone search  
 .rxtone any  
 
@@ -623,11 +624,11 @@ If the port is configured to use the internal software CTCSS decoder rxtone may 
 
 If the port is configured to use the internal software CTCSS decoder rxtone may be set to "any" to have the CTCSS decoder decode for any CTCSS standard CTCSS tone. This mode is primarily for testing.
 
-### .txtone <ctcss tone frequency>
+### .txtone \<ctcss tone frequency\>
 
 This command sets the transmitter's CTCSS tone on the selected port if CTCSS tone control is supported by the hardware. The frequency is specified in hz (131.8), a tone frequency of 0.0 disables CTCSS generation.
 
-### .frequency [<rx frequency> [,<tx offset> [,<tx tone> [,<rx tone>]]]]
+### .frequency [\<rx frequency\> [,\<tx offset\> [,\<tx tone\> [,\<rx tone\>]]]]
 
 This command allows all parameters of the selected port to be set in one command. If no arguments are specified the current values are displayed if available. If the transmitter offset is not specified it defaults to 0 (simplex). If the transmitter tone is not specified it defaults to disabled. If the receiver tone is not specified it defaults to carrier squelch.
 
