@@ -703,7 +703,7 @@ The minimum amount of buffering is two packets.  The duration of audio contained
 
 Default is 500.
 
-## Move the folloing to sections
+## Move the following to sections
 ### Ctone = 102
 
 id of the ToneSpec for the courtesy tone sound.
