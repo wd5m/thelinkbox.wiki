@@ -1,12 +1,12 @@
 ##  DRAFT CONFIGURATION REFERENCE
 
-This configuration variable reference attempts to list and describe the configuration variables that are defined in configuration files. There are sections describing Common, Port and VoIP variables, as well as subsections for APRS/AVRS, CTCSS and others. Variable names are case sensitive. Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as coments. Blank lines are also ignored.
+This configuration variable reference attempts to list and describe the configuration variables that are defined in configuration files. There are sections describing Common, Port and VoIP variables, as well as subsections for APRS/AVRS, CTCSS and others. Variable names are case sensitive. Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as comments. Blank lines are also ignored.
 
-The variables listed and described here were obtained from configvars.c source code, or are found in sample configuration files included with theLinkbox distripbution.
+The variables listed and described here were obtained from configvars.c source code, or are found in sample configuration files included with theLinkbox distribution.
 
 ## Common variables (tlb.conf)
 
-These common variables are usualy found in the file tlb.conf, or the file specified when tlb starts using -f filename.
+These common variables are usualy found in the file tlb.conf, or the file specified when starting tlb with the "-f filename" startup option.
 
 ### Required variables
 #### ConferenceCall = W1AW
@@ -1083,3 +1083,4 @@ This variable specifies the minimum input level to trip the Vox.
 
 ### VoxTripDelay = 0
 Undocumented. Does not seem to be used.
+
