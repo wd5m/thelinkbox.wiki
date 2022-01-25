@@ -1,21 +1,24 @@
-##  DRAFT CONFIGURATION REFERENCE
+# DRAFT CONFIGURATION REFERENCE INTRODUCTION DRAFT
 
-This configuration variable reference attempts to list and describe the configuration variables that are defined in configuration files. There are sections describing Common, Port and VoIP variables, as well as subsections for APRS/AVRS, CTCSS and others. Variable names are case sensitive. Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as comments. Blank lines are also ignored.
+This configuration variable reference lists and describes the configuration variables that are defined in configuration files. There are sections describing Common, Port and VoIP configuration variables, as well as subsections for APRS/AVRS, CTCSS and others. 
 
-The variables listed and described here were obtained from configvars.c source code, or are found in sample configuration files included with theLinkbox distribution.
+Variable names are case sensitive. Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as comments. Blank lines are also ignored.
+
+Thelinkbox is based on the code from the "thebridge" EchoLink conference server package and uses the same configuration file plus variables that are unique to thelinkbox.  In the following mentally replace "conference" with "node".  i.e. The ConferenceCall variable is really the callsign of your node.
+
+The variables listed and described here are obtained from source code (configvars.c), and may be found in sample configuration files included with theLinkbox distribution.
 
 ## Common variables (tlb.conf)
 
-These common variables are usualy found in the file tlb.conf, or the file specified when starting tlb with the "-f filename" startup option.
+These variables are usualy found in the file tlb.conf, or the file specified when starting tlb with the "-f filename" startup option.
 
 ### Required variables
+
 #### ConferenceCall = W1AW
 
-#### Callsign of node.  Required. 
+Callsign of node.  Required. 
 
-If the node is to be used on the EchoLink network the callsign MUST be entered in UPPERCASE.  The callsign must be either a link "-L", repeater "-R" or conference name "*{name}*", the EchoLink directory server not accept a login from thelinkbox using just a "bare" callsign.
-
-This variable should be set even when thelinkbox is not going to be used with EchoLink.
+This variable should be set even when thelinkbox is not going to be used with EchoLink. If the node is to be used on the EchoLink network the callsign MUST be entered in UPPERCASE.  The callsign must be either a link "-L", repeater "-R" or conference name "*{name}*", the EchoLink directory server will not accept a login from thelinkbox using just a "bare" user callsign.
 
 #### ConferencePass = CW
 
@@ -39,6 +42,8 @@ This email address is sent to the EchoLink directory server and is only visible 
 
 ### Optional variables
 
+Optional variables may not be necessary for theLinkbox to function. Many are commonly set as shown in the sample configuration files.
+
 #### AdminPass = secret
 
 Administrator password.  Please do not use a "valuable" password here, it is sent in clear text via UDP to the RTP port.  i.e. it can be sniffed. You have been warned.
@@ -49,7 +54,7 @@ Set this variable to the priority for voice announcements (PCM or text to speech
 
 #### AppName = tbd1
 
-Set this variable to an alternate application name to be used for logging purposes.  This is useful when running multiple copies of thelinkbox on a single host. (*nix only)
+Set this variable to an alternate application name for theLinkbox for logging purposes.  This is useful when running multiple copies of thelinkbox on a single host. (*nix only)
 
 #### AudioTestConf = 0
 
@@ -143,6 +148,8 @@ i.e. Set DefaultAutoLurk to the sum of options you wish to enable, for example: 
 
 Hostname of primary directory server
 
+The DirServerHost variables should be set to the same values as you use with your EchoLink client.  The first server should be the one that's closest to you.  
+
 #### DirServerHost1 = server2.echolink.org
 
 Hostname of directory backup server #1
@@ -155,7 +162,7 @@ Hostname of directory backup server #3
 
 Hostname of directory backup server #3
 
-#### DnsUpdateInterval = 900
+#### DnsUpdateInterval = 240
 
 Age of DNS cache in seconds before it is updated. Default is 240.
 
@@ -169,7 +176,7 @@ If you do not wish thelinkbox users to be able to write to the disk set this var
 
 #### EnableRemoteDTMF = 0
 
-The following variable controls the availability of the DTMF pad in the stock EchoLink client.  By default the DTMF pad is available.  To make it more difficult for EchoLink users on a PC to send touchtone to your node set EnableRemoteDTMF = 0.
+The EnableRemoteDTMF variable controls the availability of the DTMF pad in the stock EchoLink client.  By default the DTMF pad is available.  To make it more difficult for EchoLink users on a PC to send touchtone to your node set EnableRemoteDTMF = 0.
 
 #### EventScript = /home/tlb/myscript
 
@@ -316,7 +323,7 @@ If this variable is nonzero the users information file (brag sheet) will be disp
 
 #### ShowStatusInInfo = 2
 
-The Qth information (or information set by the Info command) will normally be replace with "In Conference \<call\>" or "Connected to \<call\>" when thelinkbox is connected.  Set the following variable to zero to disable that feature.
+The Qth information (or information set by the Info command) will normally be replaced with "In Conference \<call\>" or "Connected to \<call\>" when thelinkbox is connected.  Set the ShowStatusInInfo variable to zero to disable that feature.
 
 	0 = never override ConferenceQth or .info command settings.
 	1 = show connection state for conferences only.
@@ -340,13 +347,11 @@ Sysop password.  The sysop password is a lower level password that is typically 
 
 Set this variable TempDir to specify a directory where temporary files are to be created.  Currently temporary files are used to update the DNS cache and when tlb is configured to use a text to speech system.  If TempDir is not set the WorkingDir will be used for temporary files.
 
-### ToneSpec
-
-Courtesy tones and telemetry tone definitions
+### ToneSpec - Courtesy tones and telemetry tone definitions
 
 The ToneSpec entries create sounds that can be used for a varity of purposes such as courtesy tones, command acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.
 
-Each tone specification includes a numeric identifier that is used to reference the tone specification in commands. Stored tones can be played manually or from scripts by using the .tonegen #\<id\>
+Each tone specification includes a numeric identifier that is used to reference the tone specification in commands. Stored tones can be played manually or from scripts by using the .tonegen #\<id\> command.
 
 Unlike most variables there can be multiple ToneSpec variables in the configuration file.
 
@@ -361,7 +366,7 @@ ToneSpec = id \<number [tf1 \<freq\>] [ef1 \<freq\>] [tl \<level\>] [tf2 \<freq\
 	DUR \<duration\> duration of tone segment in milliseconds.
 	RPT \<count\>    repeat pattern from the beginning or last rpt count times, -1 means repeat until cancelled.
 
-Each tone segment must have an duration, all other fields are optional.
+Each tone segment must have a duration, all other fields are optional.
 
 Tone frequencies are cleared set to zero after each segment is generated.
 Tone levels are only changed if explicitly modified.
@@ -409,27 +414,6 @@ Tone levels are only changed if explicitly modified.
 
 	Nextel PTT Beep courtesy of WD5M
 	ToneSpec = id 113 dur 100 : rpt 1 : tf1 1800 dur 24 : dur 24 : rpt 2 : tf1 1800 dur 48 : dur 250
-
-#### Variables used to configure optional text to speech synthesizer
-
-##### TTS_ExePath = /usr/bin/flite
-
-Set the following variable to use the specified text to speech synthesizer instead of PCM file for announcements.  This gives a greater flexibility on what can be said but it doesn't sound as good as PCM files.
-
-The program is expected to accept two arguments:
-
-	argument1 = path to text file containing text to convert
-	argument2 = path to output WAVE file.
-
-The TTS program should generate the audio in a 16 bit 8 Khz WAVE file format. TTS_ExePath can be set to point to a script file that provides a wrapper for the actual TTS program to add any command line options needed by the TTS program.
-
-##### CallSignSpelling = -
-
-By default thelinkbox inserts spaces between letters when using a speech synthesizers when saying a callsign to attempt to get speech synthesizers to spell the callsign out letter by letter.  Unfortunately some speech synthesizers (Cepstral for example) pronounce single letter abbreviations when they follow a number.  For example "K I 4 S W B" results in "K I 4 South W B" and "w d 5 m" results in "w d 5 meters". The following variable specifies text to insert between callsign characters to force the speech synthesizer to spell the callsign letter by letter. The dash, '-', seem to work well for Cepstral 4.x and "\<break /\>" works well for Cepstral 5.x.  
-
-##### PhoneticFilePath = phonetic.ham
-
-The PhoneticFilePath variable specifies an optional file containing words to be used to spell callsigns phonetically.  The file should contain a single word per line starting with the word for 'A' and ending with the word for '9' See the files scripts/phonetic.ham, /scripts/phonetic.us and scripts/phonetic.ansi.
 
 #### UserCountEnable = 1
 
@@ -530,17 +514,39 @@ Set this to set your own APRS object name.  By default the object name is "EL-\<
 #### AprsSymbolTable = /
 #### AprsSymbolCode = r
 
-Set the following variables to select the ARPR symbol for APRS and APRS-IS packets.  See http://www.aprs.net/vm/DOS/SYMBOLS.HTM and http://wa8lmf.net/aprs/APRS_symbols.htm for information on now to select APRS symbols.
+Set the AprsSymbolTable and AprsSymbolCode variables to select the ARPR symbol for APRS and APRS-IS packets.  See http://www.aprs.net/vm/DOS/SYMBOLS.HTM and http://wa8lmf.net/aprs/APRS_symbols.htm for information on now to select APRS symbols.
 
 #### AvrsInterval = 600
 
 Undocumented. Update interval for Avrs. Default 600 (10 minutes).
 
 ### include port.conf
-Include configuration files for all radio ports. The port configuration can be included in the main configuration file if desired, but it's probably cleaner and less confusing to have one configuration file per port.  Use of a full path is recommended to avoid confusion.
+
+Include configuration files for radio ports. The port configuration can be included in the main configuration file if desired, but it's probably cleaner and less confusing to have one configuration file per port.  Use of a full path is recommended to avoid confusion.
 
 	include /usr/home/tlb/port0.conf
 	include /usr/home/tlb/port1.conf
+
+### Variables used to configure optional text to speech synthesizer
+
+#### TTS_ExePath = /usr/bin/flite
+
+Set the TTS_ExePath variable to use the specified text to speech synthesizer instead of PCM file for announcements.  This gives a greater flexibility on what can be said but it doesn't sound as good as PCM files.
+
+The program is expected to accept two arguments:
+
+	argument1 = path to text file containing text to convert
+	argument2 = path to output WAVE file.
+
+The TTS program should generate the audio in a 16 bit 8 Khz WAVE file format. TTS_ExePath can be set to point to a script file that provides a wrapper for the actual TTS program to add any command line options needed by the TTS program.
+
+#### CallSignSpelling = -
+
+By default thelinkbox inserts spaces between letters when using a speech synthesizers when saying a callsign to attempt to get speech synthesizers to spell the callsign out letter by letter.  Unfortunately some speech synthesizers (Cepstral for example) pronounce single letter abbreviations when they follow a number.  For example "K I 4 S W B" results in "K I 4 South W B" and "w d 5 m" results in "w d 5 meters". The CallSignSpelling variable specifies text to insert between callsign characters to force the speech synthesizer to spell the callsign letter by letter. The dash, '-', seem to work well for Cepstral 4.x and "\<break /\>" works well for Cepstral 5.x.  
+
+#### PhoneticFilePath = phonetic.ham
+
+The PhoneticFilePath variable specifies an optional file containing words to be used to spell callsigns phonetically.  The file should contain a single word per line starting with the word for 'A' and ending with the word for '9' See the files scripts/phonetic.ham, /scripts/phonetic.us and scripts/phonetic.ansi.
 
 ## Port variables (port.conf, voip.conf, yourport.conf)
 
@@ -604,7 +610,7 @@ Set this to the number of milliseconds of idle tone sent before data.  Provides 
 
 ### ConnectAnnouncements = 1
 
-By default Voip connections and disconnections are announced to the ports they are linked to. You may disable these voice announcements by setting the following variable to zero.
+By default Voip connections and disconnections are announced to the ports they are linked to. You may disable these voice announcements by setting the ConnectAnnouncements variable to zero.
 
 ### COS_Bit = 128
 
@@ -626,11 +632,11 @@ The default value for an iMic is 115.
 
 ### CosPollRate = 0
 
-The following variable sets the minimum amount of time in milliseconds between polls of the COS input.  This may be used to reduce the load on the USB bus when the COS input is connected to a USB device.
+The CosPollRate variable sets the minimum amount of time in milliseconds between polls of the COS input.  This may be used to reduce the load on the USB bus when the COS input is connected to a USB device.
 
 ### CreatePort = 2meters
 
-This variable creates a new port.  It should occur once and only once for each port in the system.  All of the port variables following this line will apply to this and only this port.  Spaces are not allowed in port names.
+The CreatePort variable creates a new port.  It should occur once and only once for each port in the system.  All of the port variables following this line will apply to this and only this port.  Spaces are not allowed in port names.
 
 ### CTCSS_Bit = 64
 
@@ -651,11 +657,12 @@ Undocumented. See linkbox/ports.cpp.
 
 Software CTCSS decode threshold.  If desired the decoder threshold can be adjusted to just decode a singal with the minimum acceptable amount of CTCSS deviation.  Too low of a threshold will result in false decodes, too high of a threshold will prevent successful decode.
 
+
 ### DtmfEncodeDuration = 60
 ### DtmfEncodePause = 60
 
 DtmfEncodeDuration and DtmfEncodePause provide DTMF encoder tuning.  Common for all ports.
-ITU spec requires that 
+ITU spec requires that:
 
 	a. Tones with a duration less than 23 ms must be rejected.
 	b. Tones with a duration more than 40 ms must be accepted.
@@ -787,7 +794,7 @@ The DtmfMethod variable selects the method thelinkbox will use to decode DTMF to
 Time in milliseconds between polls of DTMF decoder on WB2REM / VA3TO style serial interface boards for DtmfMethod 1.
 
 ### DTMFPrefix = *#A
-The following variable assigns a prefix that must be entered before DTMF commands are decoded.  When the prefix is decoded the DtmfCoverTone will start and command will be accepted until the PrefixTimeout expires.
+The DTMFPrefix variable assigns a prefix that must be entered before DTMF commands are decoded.  When the prefix is decoded the DtmfCoverTone will start and command will be accepted until the PrefixTimeout expires.
 
 ### EnableDtmfCtcssFilter = 1
 Undocumented. Default is 1. From linkbox/ports.cpp...
