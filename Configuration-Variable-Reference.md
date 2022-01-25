@@ -67,6 +67,10 @@ Note: The banner is pushed off the bottom of the station list if needed to make 
 
 Note unlike most variables there can be more than one Banner variable in the configuration file, each one simply adds another line.
 
+	Banner = Welcome to my node
+	Banner = Type ".help" for a command list.
+	Banner = See http://CQiNet.sf.net for more info.
+
 #### BelchTime = 2000
 
 Set this to the minimum number of milliseconds that -L and -R stations must transmit before being recognized.  This parameter may help prevent repeater "bouncing" that occurs when multiple repeaters or link stations are logged into a conference room with poor operating parameters. This variable may also be set using the belchfilter command. Default is 0.
@@ -93,10 +97,10 @@ Set this variable to specify the codec accepted by the conferencing code. Packet
 
 NB: this only effects the conferencing code, thelinkbox is always able to communicate using any of the supported codecs. Currently acceptable values are:
 
-0 - PCMU / uLaw / uncompressed
-3 - GSM (only codec supported for by EchoLink clients)
-5 - ADPCM
-97 - G.726 (non standardized value, used by AllStar and tlb)
+	0 - PCMU / uLaw / uncompressed
+	3 - GSM (only codec supported for by EchoLink clients)
+	5 - ADPCM
+	97 - G.726 (non standardized value, used by AllStar and tlb)
 
 #### ConfAudioTimeout = 800
 
@@ -127,11 +131,11 @@ Set this variable to zero to disable packet level text conferencing.
 
 Set this variable to automatically put stations into the lurk mode after AutoLurkTimeout seconds of inactivity.  By default stations are only put into the lurk mode after a timeout if the station specifically requested that mode by entering ".lurk".
 
-Bit map:	
-1 - Autolurk -R stations
-2 - Autolurk -L stations
-4 - Autolurk "Normal stations"
-8 - Autolurk other conferences
+	Bit map:	
+	1 - Autolurk -R stations
+	2 - Autolurk -L stations
+	4 - Autolurk "Normal stations"
+	8 - Autolurk other conferences
 
 i.e. Set DefaultAutoLurk to the sum of options you wish to enable, for example: 0 = autolurk disabled, 3 = autolurk just -L and -R, 15 = autolurk everyone.
 
@@ -198,12 +202,12 @@ Set this variable to included all hosts thelinkbox knows about in the hosts file
 #### LogFileRolloverType = 1
 
 This variable controls how often the log file is rolled over.
-0 - logging disabled. (The Unix version will use syslog for logging)
-1 - Never: single logfile, filename = tlb.log
-2 - Never: new logfile opened everyday, filename = tbdmmddyy.log
-3 - Daily: new logfile opened everyday, filename = tlb.log, tlb.bak
-4 - Weekly: new logfile opened everyday, filename = mon.log, tues.log, ...
-5 - Monthly: new logfile opened every month, filename = tbdmmyy.log
+	0 - logging disabled. (The Unix version will use syslog for logging)
+	1 - Never: single logfile, filename = tlb.log
+	2 - Never: new logfile opened everyday, filename = tbdmmddyy.log
+	3 - Daily: new logfile opened everyday, filename = tlb.log, tlb.bak
+	4 - Weekly: new logfile opened everyday, filename = mon.log, tues.log, ...
+	5 - Monthly: new logfile opened every month, filename = tbdmmyy.log
 
 #### LoginInterval = 360
 
@@ -217,10 +221,10 @@ This variable controls whether both callsign and IP address are shown in the log
 
 Maximum number of simultaneous conference clients.  Each client requires approximately 17.5k bps of upstream bandwidth, the default of 8 users is about right for a cable modem or dsl line. 
 
-Set this to no more than
-n = (Upstream BW/17500) + 1;
-or for a T1 line (1.54 mb)
-n = (1540000 / 17500) + 1 = 89
+	Set this to no more than
+	n = (Upstream BW/17500) + 1;
+	or for a T1 line (1.54 mb)
+	n = (1540000 / 17500) + 1 = 89
 
 #### MaxCountEnable = 1
 
@@ -314,9 +318,9 @@ If this variable is nonzero the users information file (brag sheet) will be disp
 
 The Qth information (or information set by the Info command) will normally be replace with "In Conference \<call\>" or "Connected to \<call\>" when thelinkbox is connected.  Set the following variable to zero to disable that feature.
 
-0 = never override ConferenceQth or .info command settings.
-1 = show connection state for conferences only.
-2 = show connection state for conferences and stations.
+	0 = never override ConferenceQth or .info command settings.
+	1 = show connection state for conferences only.
+	2 = show connection state for conferences and stations.
 
 #### StartupCmd = connect W1AW-R
 
@@ -336,6 +340,76 @@ Sysop password.  The sysop password is a lower level password that is typically 
 
 Set this variable TempDir to specify a directory where temporary files are to be created.  Currently temporary files are used to update the DNS cache and when tlb is configured to use a text to speech system.  If TempDir is not set the WorkingDir will be used for temporary files.
 
+### ToneSpec
+
+Courtesy tones and telemetry tone definitions
+
+The ToneSpec entries create sounds that can be used for a varity of purposes such as courtesy tones, command acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.
+
+Each tone specification includes a numeric identifier that is used to reference the tone specification in commands. Stored tones can be played manually or from scripts by using the .tonegen #\<id\>
+
+Unlike most variables there can be multiple ToneSpec variables in the configuration file.
+
+ToneSpec = id \<number [tf1 \<freq\>] [ef1 \<freq\>] [tl \<level\>] [tf2 \<freq\>] [ tl2 \<level\>] dur \<duration\> [rpt \<count\>]...
+
+	ID \<number\>    Assign a reference number the tone for future reference.
+	TF1 \<freq\>     Set Tone 1 frequency, 0 = no tone
+	EF1 \<freq\>     Set Tone 1 end frequency for sweeps (starts at TF1)
+	TL \<level\>     Set Tone 1 and 2 level
+	TF2 \<freq\>     Set Tone 2 frequency, 0 = no tone
+	TL2 \<level\>    Set Tone 2 level
+	DUR \<duration\> duration of tone segment in milliseconds.
+	RPT \<count\>    repeat pattern from the beginning or last rpt count times, -1 means repeat until cancelled.
+
+Each tone segment must have an duration, all other fields are optional.
+
+Tone frequencies are cleared set to zero after each segment is generated.
+Tone levels are only changed if explicitly modified.
+
+#### ToneSpec exampes
+
+	single 900 hertz beep
+	ToneSpec = id 100 tf1 900 dur 100
+
+	3 tone sequence courtesy tone
+	ToneSpec = id 101 tf1 330 dur 100 : tf1 500 dur 100 : tf1 660 dur 100
+
+	Same thing, but twice as fast
+	ToneSpec = id 102 tf1 330 dur 50 : tf1 500 dur 50 : tf1 660 dur 50
+
+	two dual tone sequence courtesy tone
+	ToneSpec = id 103 tf1 440 tf2 500 dur 200 : tf1 440 tf2 350 dur 200
+
+	dial tone that runs for 10 seconds
+	ToneSpec = id 104 tf1 350 tf2 440 dur 10000
+
+	ringback tone that runs for 60 seconds
+	ToneSpec = id 105 tf1 440 tf2 480 dur 2000 : dur 4000 : rpt 10
+
+	busy tone that runs for 10 seconds
+	ToneSpec = id 106 tf1 480 tf2 620 dur 500 : dur 500 : rpt 10
+
+	single dual tone beep
+	ToneSpec = id 107 tf1 941 tf2 1336 dur 100
+
+	One second of 700 hz every 10 seconds
+	ToneSpec = id 108 tf1 700 dur 1000 : dur 10000 : rpt 10
+
+	typical remote interfaced - Beep Boop
+	ToneSpec = id 109 dur 920 : tf1 1633 dur 60 : dur 60 : tf1 1209 dur 60
+
+	typical function complete - boop boop
+	ToneSpec = id 110 dur 700 : tf1 1209 dur 80 : dur 80 : tf1 1209 dur 80
+
+	typical remote monitors link - Boop
+	ToneSpec = id 111 dur 800 : tf1 697 dur 180
+
+	typical remote interfaced, carrier delay off - Beep
+	ToneSpec = id 112 dur 920 : tf1 1633 dur 60 
+
+	Nextel PTT Beep courtesy of WD5M
+	ToneSpec = id 113 dur 100 : rpt 1 : tf1 1800 dur 24 : dur 24 : rpt 2 : tf1 1800 dur 48 : dur 250
+
 #### Variables used to configure optional text to speech synthesizer
 
 ##### TTS_ExePath = /usr/bin/flite
@@ -344,8 +418,8 @@ Set the following variable to use the specified text to speech synthesizer inste
 
 The program is expected to accept two arguments:
 
-argument1 = path to text file containing text to convert
-argument2 = path to output WAVE file.
+	argument1 = path to text file containing text to convert
+	argument2 = path to output WAVE file.
 
 The TTS program should generate the audio in a 16 bit 8 Khz WAVE file format. TTS_ExePath can be set to point to a script file that provides a wrapper for the actual TTS program to add any command line options needed by the TTS program.
 
@@ -379,8 +453,8 @@ NOTE: Any activity on the conference before the welcome file starts playing will
 
 This variable specifies a welcome file to be played to users when they connect to thelinkbox.  The file may be in one of two formats:
 
-tlb's (and tbd's) internal format
-8 khz .wav file.
+	tlb's (and tbd's) internal format
+	8 khz .wav file.
 
 If the specified is in thelinkbox's internal format it will only be played for Echolink clients using the legacy welcome file playback code common with thebridge.  Such a file can be created using thelinkbox's .record command or by using the tbdcnv utility (available separately).
 
@@ -391,10 +465,11 @@ If the specified file is a wave file then it can be played for any VoIP client i
 Set this variable to create a *nix style host file of EchoLink users. The EchoLink node number is added after the IP address as a comment.
 
 ### EchoLink AVRS and APRS-IS variables
+
 Information about your node for publishing via the EchoLink AVRS or APRS-IS (Automatic Packet Reporting System-Internet Service) systems. Reference:
 
-https://secure.echolink.org/help_ex/sysop.htm
-http://www.aprs.org/avrs.html
+	https://secure.echolink.org/help_ex/sysop.htm
+	http://www.aprs.org/avrs.html
 
 #### AntDir = 0.0
 
@@ -464,18 +539,17 @@ Undocumented. Update interval for Avrs. Default 600 (10 minutes).
 ### include port.conf
 Include configuration files for all radio ports. The port configuration can be included in the main configuration file if desired, but it's probably cleaner and less confusing to have one configuration file per port.  Use of a full path is recommended to avoid confusion.
 
-include /usr/home/tlb/port0.conf
-include /usr/home/tlb/port1.conf
+	include /usr/home/tlb/port0.conf
+	include /usr/home/tlb/port1.conf
 
-
-## Port variables (port.conf)
+## Port variables (port.conf, voip.conf, yourport.conf)
 
 ### AudioChannel = 0
 
 The audio channel to use on the specified audio device.
-0 = Mono
-1 = right
-2 = left
+	0 = Mono
+	1 = right
+	2 = left
 
 ### AudioDevice = /dev/dsp0
 
@@ -483,8 +557,8 @@ The name of the audio device to use:
 
 Typical values for the first sound card:
 
-FreeBSD /dev/dsp0
-Redhat Linux /dev/dsp
+	FreeBSD /dev/dsp0
+	Redhat Linux /dev/dsp
 
 If the audio device is an USB audio dongle you may set AudioDevice to "auto" to have thelinkbox figure out the proper device audio device
 
@@ -500,9 +574,9 @@ USB serial number.  If the audio dongle has a unique serial number then this ent
 
 Set this variable to the default audio priority from this port. The default value is 2 (high priority)
 
-0 = low priority, audio muted when higher priority sources are active
-1 = medium priority, audio mixed at reduced level when higher priority sources are active
-2 = high priority, audio always mixed a full level
+	0 = low priority, audio muted when higher priority sources are active
+	1 = medium priority, audio mixed at reduced level when higher priority sources are active
+	2 = high priority, audio always mixed a full level
 
 ### Ax25BeaconAPRS = 1
 
@@ -583,10 +657,10 @@ Software CTCSS decode threshold.  If desired the decoder threshold can be adjust
 DtmfEncodeDuration and DtmfEncodePause provide DTMF encoder tuning.  Common for all ports.
 ITU spec requires that 
 
-a. Tones with a duration less than 23 ms must be rejected.
-b. Tones with a duration more than 40 ms must be accepted.
-c. An interruption of more than 40 ms must be accepted as a pause.
-d. An interruption of less than 10 ms must be tolerated.
+	a. Tones with a duration less than 23 ms must be rejected.
+	b. Tones with a duration more than 40 ms must be accepted.
+	c. An interruption of more than 40 ms must be accepted as a pause.
+	d. An interruption of less than 10 ms must be tolerated.
 
 So Duration should be between 40 and 40+23 to ensure a decode and preclude a double decode. Default is 60 for both variables.
 
@@ -615,127 +689,14 @@ The propagation delay across the Internet from one location to another is not co
 
 The minimum amount of buffering is two packets.  The duration of audio contained an a single packet varies with the protocol and compression algorythm.  Here are some numbers:
 
-RTP/GSM       - 80 milliseconds
-RTP/ADPCM     - 121.5 milliseconds
-SF/ADPCM      - 121.5 milliseconds
-SF/GSM        - 200 milliseconds
+	RTP/GSM       - 80 milliseconds
+	RTP/ADPCM     - 121.5 milliseconds
+	SF/ADPCM      - 121.5 milliseconds
+	SF/GSM        - 200 milliseconds
 
 Default is 500.
 
-## Other misc configuration variables
-
-### Debug = 0
-
-The Debug variable cat be set to bitmapped values to enable logging of various details from the thelinkbox program. This can quickly expand your log file excessively. Only useful to source code developers. These bitmap values from inc/common.h may be useful.
-
-// Bits for DLOG
-\#define DLOG_CODEC_TYPE 0x8      // Verbose logging of RTP SF codec problems
-\#define DLOG_VOIP_AUDIO 0x10     // Verbose audio queuing in voip.cpp
-\#define DLOG_TONEGEN    0x20     // Verbose tonegen parser logging
-\#define DLOG_RIG_CTRL   0x40     // Verbose frequency control logging
-\#define DLOG_LINKS      0x80     // Verbose node linking logging
-\#define DLOG_DTMF       0x100    // Verbose DTMF and command decoding logging
-\#define DLOG_EVENTS     0x200    // Verbose event generation logging
-\#define DLOG_COS_CTCSS  0x400    // Verbose cos and ctcss detect logging
-\#define DLOG_TBURST     0x800    // Verbose tone burst access logging
-\#define DLOG_RTP        0x1000   // Verbose RTP sequence number logging
-\#define DLOG_RX_CTCSS   0x2000   // Verbose software CTCSS logging
-\#define DLOG_PTT        0x4000   // Verbose PTT logging
-
-### DirCompression = 1
-
-Undocumented. Used in src/dirclient.c to enable/disable compressed directory updates.
-
-### iLinkDirServer = 0
-
-Undocumented. Default is 0. Related to user authentication from iLink directory server.
-
-### LinkConferences = 1
-
-Undocumented. Default is 1.
-
-### LogLevel = 0
-
-Undocumented. Default is 0. Does not appear to be utilized in source.
-
-### SDES_Interval = 10
-
-The interval between sending SDES packet updates in seconds. Default is 10 seconds.
-
-### SF_SWL_Only = 0
-
-Undocumented.
-
-### ToneSpec
-
-Courtesy tones and telemetry tone definitions
-
-The ToneSpec entries create sounds that can be used for a varity of purposes such as courtesy tones, command acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.
-
-Each tone specification includes a numeric identifier that is used to reference the tone specification in commands. Stored tones can be played manually or from scripts by using the .tonegen #\<id\>
-
-Unlike most variables there can be multiple ToneSpec variables in the configuration file.
-
-ToneSpec = id \<number [tf1 \<freq\>] [ef1 \<freq\>] [tl \<level\>] [tf2 \<freq\>] [ tl2 \<level\>] dur \<duration\> [rpt \<count\>]...
-
-ID \<number\>    Assign a reference number the tone for future reference.
-TF1 \<freq\>     Set Tone 1 frequency, 0 = no tone
-EF1 \<freq\>     Set Tone 1 end frequency for sweeps (starts at TF1)
-TL \<level\>     Set Tone 1 and 2 level
-TF2 \<freq\>     Set Tone 2 frequency, 0 = no tone
-TL2 \<level\>    Set Tone 2 level
-DUR \<duration\> duration of tone segment in milliseconds.
-RPT \<count\>    repeat pattern from the beginning or last rpt count times, -1 means repeat until cancelled.
-
-Each tone segment must have an duration, all other fields are optional.
-
-Tone frequencies are cleared set to zero after each segment is generated.
-Tone levels are only changed if explicitly modified.
-
-#### ToneSpec exampes
-
-single 900 hertz beep
-ToneSpec = id 100 tf1 900 dur 100
-
-3 tone sequence courtesy tone
-ToneSpec = id 101 tf1 330 dur 100 : tf1 500 dur 100 : tf1 660 dur 100
-
-Same thing, but twice as fast
-ToneSpec = id 102 tf1 330 dur 50 : tf1 500 dur 50 : tf1 660 dur 50
-
-two dual tone sequence courtesy tone
-ToneSpec = id 103 tf1 440 tf2 500 dur 200 : tf1 440 tf2 350 dur 200
-
-dial tone that runs for 10 seconds
-ToneSpec = id 104 tf1 350 tf2 440 dur 10000
-
-ringback tone that runs for 60 seconds
-ToneSpec = id 105 tf1 440 tf2 480 dur 2000 : dur 4000 : rpt 10
-
-busy tone that runs for 10 seconds
-ToneSpec = id 106 tf1 480 tf2 620 dur 500 : dur 500 : rpt 10
-
-single dual tone beep
-ToneSpec = id 107 tf1 941 tf2 1336 dur 100
-
-One second of 700 hz every 10 seconds
-ToneSpec = id 108 tf1 700 dur 1000 : dur 10000 : rpt 10
-
-typical remote interfaced - Beep Boop
-ToneSpec = id 109 dur 920 : tf1 1633 dur 60 : dur 60 : tf1 1209 dur 60
-
-typical function complete - boop boop
-ToneSpec = id 110 dur 700 : tf1 1209 dur 80 : dur 80 : tf1 1209 dur 80
-
-typical remote monitors link - Boop
-ToneSpec = id 111 dur 800 : tf1 697 dur 180
-
-typical remote interfaced, carrier delay off - Beep
-ToneSpec = id 112 dur 920 : tf1 1633 dur 60 
-
-Nextel PTT Beep courtesy of WD5M
-ToneSpec = id 113 dur 100 : rpt 1 : tf1 1800 dur 24 : dur 24 : rpt 2 : tf1 1800 dur 48 : dur 250
-
+## Move the folloing to sections
 ### Ctone = 102
 
 id of the ToneSpec for the courtesy tone sound.
@@ -773,11 +734,11 @@ This variable specifies the tone level for tonespecs that do not explicitly set 
 ### DevName = /dev/parport0
 ### DevName = /dev/ttyd0
 The name of the parallel device to use:
-For FreeBSD = /dev/ppi0
-For Linux = /dev/parport0
+	For FreeBSD = /dev/ppi0
+	For Linux = /dev/parport0
 The name of the serial device to use:
-For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
-For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
+	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
+	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
 
 ### DH_ClockBit = 16
 ### DH_DataBit = 32
@@ -809,21 +770,21 @@ The DtmfCoverTone variable specifies a tone to play while a audio is muted becau
 
 ### DtmfCTCSSMode = 1
 The DtmfCTCSSMode variable specifies if CTCSS is required to enter DTMF commands.
-0 - CTCSS not required (even if CTCSS is enabled by RxCTCSSMode)
-1 - CTCSS required if CTCSS is enabled by RxCTCSSMode
-2 - CTCSS always required
+	0 - CTCSS not required (even if CTCSS is enabled by RxCTCSSMode)
+	1 - CTCSS required if CTCSS is enabled by RxCTCSSMode
+	2 - CTCSS always required
 
 ### DtmfMethod = 3
 The DtmfMethod variable selects the method thelinkbox will use to decode DTMF tones:
-0 - none
-1 - WB2REM / VA3TO style serial EchoLink interface boards
-2 - IRLP parallel port interface
-3 - Software based DTMF decoder
-4 - Event based DTMF decoding from USB HID device (See DTMF_x_KeyCode)
-5 - Asterisk DTMF tunnelling protocol (Voip ports only) 
+	0 - none
+	1 - WB2REM / VA3TO style serial EchoLink interface boards
+	2 - IRLP parallel port interface
+	3 - Software based DTMF decoder
+	4 - Event based DTMF decoding from USB HID device (See DTMF_x_KeyCode)
+	5 - Asterisk DTMF tunnelling protocol (Voip ports only) 
 
 ### DTMFPollTime = 50
-Time in milliseconds between polls of DTMF decoder on WB2REM / VA3TO style serial interface boards for DtmfMethod 1
+Time in milliseconds between polls of DTMF decoder on WB2REM / VA3TO style serial interface boards for DtmfMethod 1.
 
 ### DTMFPrefix = *#A
 The following variable assigns a prefix that must be entered before DTMF commands are decoded.  When the prefix is decoded the DtmfCoverTone will start and command will be accepted until the PrefixTimeout expires.
@@ -935,9 +896,9 @@ Undocumented. See linkbox/ports.cpp source.
 
 ### RadioCtrlMethod = 0
 The RadioCtrlMethod variable selects the method thelinkbox will use control the radio associated with this port. 
-0 - none
-1 - Doug Hall protocol via parallel port (also set DH_DataBit, DH_ClockBit)
-2 - Doug Hall protocol via USB device GPIO (also set DH_DataBit, DH_ClockBit)
+	0 - none
+	1 - Doug Hall protocol via parallel port (also set DH_DataBit, DH_ClockBit)
+	2 - Doug Hall protocol via USB device GPIO (also set DH_DataBit, DH_ClockBit)
 
 ### ReducedGain = 25
 Set this variable to the gain to be used when mixing medium priority sources with high priority sources. 0 -\> 100 in precent.  The default value is 25.
@@ -950,36 +911,36 @@ Unodocumented. Only found in linkbox/configvars.cpp source code.
 
 ### RxCosMethod = 5
 The RxCosMethod variable selects the method thelinkbox will use to determine if your receiver is receiving a signal:
-0 - none
-1 - Vox
-2 - Parallel port (IRLP interface)
-3 - serial port CTS
-4 - serial port DSR
-5 - serial port DCD
-6 - device supporting /dev/input such as USB HID (Linux only)
-7 - USB device GPIO (use method 6 for the iMic)
-8 - PCF8754 I2C expander on iMic
+	0 - none
+	1 - Vox
+	2 - Parallel port (IRLP interface)
+	3 - serial port CTS
+	4 - serial port DSR
+	5 - serial port DCD
+	6 - device supporting /dev/input such as USB HID (Linux only)
+	7 - USB device GPIO (use method 6 for the iMic)
+	8 - PCF8754 I2C expander on iMic
 
 ### RxCtcssMethod = 0
 The RxCtcssMethod variable selects the method thelinkbox will use to determine if a CTCSS tone is present on a received signal.  
 Note: must use the same hardware interface as RxCosMethod, i.e. if the RxCosMethod is a line on the serial port then RxCtcssMethod must be a different line on the same serial port.
-0 - none
-1 - Software CTCSS decoder
-2 - Parallel port (IRLP interface)
-3 - serial port CTS
-4 - serial port DSR
-5 - serial port DCD
-6 - device supporting /dev/input such as USB HID (Linux only)
-7 - USB device GPIO (use method 6 for the iMic)
-8 - PCF8754 I2C expander on iMic
+	0 - none
+	1 - Software CTCSS decoder
+	2 - Parallel port (IRLP interface)
+	3 - serial port CTS
+	4 - serial port DSR
+	5 - serial port DCD
+	6 - device supporting /dev/input such as USB HID (Linux only)
+	7 - USB device GPIO (use method 6 for the iMic)
+	8 - PCF8754 I2C expander on iMic
 
 ### RxCTCSSMode = 1
 The RxCTCSSMode variable sets the mode of CTCSS operation.
-0 - Carrier squelch only
-1 - Carrier and CTCSS
-2 - Carrier or CTCSS
-3 - CTCSS only
-4 - Carrier and NO CTCSS (anti-CTCSS)
+	0 - Carrier squelch only
+	1 - Carrier and CTCSS
+	2 - Carrier or CTCSS
+	3 - CTCSS only
+	4 - Carrier and NO CTCSS (anti-CTCSS)
 Mode 1 requires both CTCSS and carrier detect for the squelch to open, this is the mode typically used for CTCSS access.
 Mode 2 is sometimes useful when the carrier squelch is tight, in this mode the carrier squelch must open to begin reception, but the presence of CTCSS is enough to hold the squelch open.
 Mode 3 only requires CTCSS to open the squelch, COS is ignored. This usually provides the most sensitive squelch.
@@ -1003,23 +964,23 @@ Baud rate used to talk to WB2REM / VA3TO style serial Echo interface boards.
 
 ### SerialDevName = /dev/ttyd0
 The name of the serial device to use:
-For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
-For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
+	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
+	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
 
 ### ToneBurstFreq = 1750
 Set the ToneBurstFreq variable to the toneburst frequency for this receiver.
 
 ### ToneBurstMode = 0
 Set the ToneBurstMode variable to require a toneburst to activate this port's transmitter.
-0 - tone burst not required
-1 - tone burst required to key up repeater initially.
-2 - tone burst or CTCSS required to key up repeater initially.
+	0 - tone burst not required
+	1 - tone burst required to key up repeater initially.
+	2 - tone burst or CTCSS required to key up repeater initially.
 
 ### ToneBurstMute = 1
 Set the ToneBurstMute variable to mute tonebursts
-0 - tone burst mute disabled
-1 - mute the toneburst that initially enables the transmitter
-2 - mute all tonebursts
+	0 - tone burst mute disabled
+	1 - mute the toneburst that initially enables the transmitter
+	2 - mute all tonebursts
 
 ### ToneBurstTimeout = 50
 Set the ToneBurstTimeout variable to the number of seconds of inactivity (transmitter unkeyed) before requiring a ToneBurst to enable the transmitter again.
@@ -1040,18 +1001,19 @@ Set the TxCtcssFilter variable to insert an high pass filter in the transmitter'
 ### TxCtcssMethod = 0
 If you would like to add an CTCSS tone to the output audio stream you can set the TxCtcssMethod and CTCSSLevel variables.  
 NB: CTCSS tones are low frequencies that will not be passed correctly by the microphone input of most radios.
-0 - Software CTCSS generation disabled
-1 - Mix CTCSS tone on audio output
+	0 - Software CTCSS generation disabled
+	1 - Mix CTCSS tone on audio output
 
 ### TxKeyMethod = 3
 The TxKeyMethod variable selects the method thelinkbox will use to key your transmitter:
+
 NB: On FreeBSD RTS is *active* when no program is running, so it's probably not a good idea to use RTS for PTT on FreeBSD.  
-0 - none
-1 - WB2REM / VA3TO style serial EchoLink interface boards
-2 - Parallel port (IRLP interface)
-3 - RTS
-4 - DTR
-5 - USB Audio dongle GPIO
+	0 - none
+	1 - WB2REM / VA3TO style serial EchoLink interface boards
+	2 - Parallel port (IRLP interface)
+	3 - RTS
+	4 - DTR
+	5 - USB Audio dongle GPIO
 
 ### TxPreemphasis = 0
 If the sound board output is connected directly to an FM modulator then set TxPreemphasis variable.  If the sound board output is connected to the microphone input of an FM transmitter do not set this variable since the transmitter itself will apply the preemphasis.
@@ -1083,4 +1045,48 @@ This variable specifies the minimum input level to trip the Vox.
 
 ### VoxTripDelay = 0
 Undocumented. Does not seem to be used.
+
+## Other misc configuration variables
+
+### Debug = 0
+
+The Debug variable cat be set to bitmapped values to enable logging of various details from the thelinkbox program. Debug may be enabled or disabled with tlbcmd to capture debug information in the log file. This can quickly expand your log file excessively. This may only be useful to source code developers. The following bitmap values from inc/common.h may be useful Debug settings.
+
+	// Bits for DLOG
+	\#define DLOG_CODEC_TYPE 0x8      // Verbose logging of RTP SF codec problems
+	\#define DLOG_VOIP_AUDIO 0x10     // Verbose audio queuing in voip.cpp
+	\#define DLOG_TONEGEN    0x20     // Verbose tonegen parser logging
+	\#define DLOG_RIG_CTRL   0x40     // Verbose frequency control logging
+	\#define DLOG_LINKS      0x80     // Verbose node linking logging
+	\#define DLOG_DTMF       0x100    // Verbose DTMF and command decoding logging
+	\#define DLOG_EVENTS     0x200    // Verbose event generation logging
+	\#define DLOG_COS_CTCSS  0x400    // Verbose cos and ctcss detect logging
+	\#define DLOG_TBURST     0x800    // Verbose tone burst access logging
+	\#define DLOG_RTP        0x1000   // Verbose RTP sequence number logging
+	\#define DLOG_RX_CTCSS   0x2000   // Verbose software CTCSS logging
+	\#define DLOG_PTT        0x4000   // Verbose PTT logging
+
+### DirCompression = 1
+
+Undocumented. Used in src/dirclient.c to enable/disable compressed directory updates.
+
+### iLinkDirServer = 0
+
+Undocumented. Default is 0. Related to user authentication from iLink directory server.
+
+### LinkConferences = 1
+
+Undocumented. Default is 1.
+
+### LogLevel = 0
+
+Undocumented. Default is 0. Does not appear to be utilized in source.
+
+### SDES_Interval = 10
+
+The interval between sending SDES packet updates in seconds. Default is 10 seconds.
+
+### SF_SWL_Only = 0
+
+Undocumented.
 
