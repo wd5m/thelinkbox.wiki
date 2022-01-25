@@ -548,7 +548,23 @@ By default thelinkbox inserts spaces between letters when using a speech synthes
 
 The PhoneticFilePath variable specifies an optional file containing words to be used to spell callsigns phonetically.  The file should contain a single word per line starting with the word for 'A' and ending with the word for '9' See the files scripts/phonetic.ham, /scripts/phonetic.us and scripts/phonetic.ansi.
 
-## Port variables (port.conf, voip.conf, yourport.conf)
+## Port variables 
+
+The port.conf.sample file shows all configuration variables for ports for reference. Not all of the variables are meaningfull for all hardware configurations. Usually it's easiest to start with one of the hardware specific samples for the kind of interface you're using.
+
+The voip.conf.sample file shows all configuration variables that apply to Voip pseudo ports for reference.
+
+When a VoIP node connects to thelinkbox tlb first looks for a node specific configuration file <callsign>.conf and then the generic configuration file voip.conf located in the WorkingDir directory.  If either of these files are found they are used to configure the new VoIP node.
+
+The cm108.conf.sample file shows a typical configuration for a CM108 based interface.
+
+The rigblaster.conf.sample file shows a typical configuration for a Rigblaster interface.
+
+The wb2rem.conf.sample file shows a typical configuration for a Echolink based interface.
+
+The iMic.conf.sample file shows a typical configuration for an iMic based interface.
+
+The irlp.conf.sample file shows a typical configuration for a IRLP parallel port based interface
 
 ### AudioChannel = 0
 
@@ -657,53 +673,6 @@ Undocumented. See linkbox/ports.cpp.
 
 Software CTCSS decode threshold.  If desired the decoder threshold can be adjusted to just decode a singal with the minimum acceptable amount of CTCSS deviation.  Too low of a threshold will result in false decodes, too high of a threshold will prevent successful decode.
 
-
-### DtmfEncodeDuration = 60
-### DtmfEncodePause = 60
-
-DtmfEncodeDuration and DtmfEncodePause provide DTMF encoder tuning.  Common for all ports.
-ITU spec requires that:
-
-	a. Tones with a duration less than 23 ms must be rejected.
-	b. Tones with a duration more than 40 ms must be accepted.
-	c. An interruption of more than 40 ms must be accepted as a pause.
-	d. An interruption of less than 10 ms must be tolerated.
-
-So Duration should be between 40 and 40+23 to ensure a decode and preclude a double decode. Default is 60 for both variables.
-
-### EnableRfPHG = 0
-
-Set this variable to send your transmitter power, antenna height and antenna gain in APRS packets sent via RF. 
-
-NB: The Kenwood D7 and D700 radios are confused by these values and they are not very readable to humans since each value is encoded into a single digit
-
-### InfoFile
-
-Undocumented. Does not appear to be used.
-
-### InitPPData = 255
-
-Initial value to send to the parallel port at startup.  This is used to initialize the values of the parallel port bits that aren't mapped to PTT.  If this variable is not defined no initial value will be written to the parallel port.
-
-### ShareIRLP_Port = 1
-
-Normally when using the IRLP parallel port interface (TxKeyMethod and RxCosMethod = 2) thelinkbox holds claim to the parallel port as long as it is running. If you want other programs to be able to access the parallel port while thelinkbox is running then set this variable.
-
-### VoipDejitterDelay = 500
-
-The VoipDejitterDelay variable sets the amount of audio that is buffered on VoIP connections before being sent to sound card in milliseconds.  
-The propagation delay across the Internet from one location to another is not constant even for packets that are sent at almost the same time.  It is essential that there be some buffering of audio in VoIP applications to avoid audio dropouts when packets arrive late.  No or too little buffering causes dropouts and too much buffering causes unnecessary delays which become intrusive to normal conversations.
-
-The minimum amount of buffering is two packets.  The duration of audio contained an a single packet varies with the protocol and compression algorythm.  Here are some numbers:
-
-	RTP/GSM       - 80 milliseconds
-	RTP/ADPCM     - 121.5 milliseconds
-	SF/ADPCM      - 121.5 milliseconds
-	SF/GSM        - 200 milliseconds
-
-Default is 500.
-
-## Move the following to sections
 ### Ctone = 102
 
 id of the ToneSpec for the courtesy tone sound.
@@ -751,9 +720,6 @@ The name of the serial device to use:
 ### DH_DataBit = 32
  DH_ClockBit and DH_DataBit variables define where a Doug Hall interface is connected on the parallel port or USB Dongles GPIO lines.
 
-### GpioSysClassId
-Undocumented. linkbox/ports.cpp comment..."GpioSysClassId should be set (i.e. != -1) for TxKeyMethod 7"
-
 ### DisableRateConversion = 1
 On some (all ?) versions of the kernel and some (all ?) versions of the audio subsystem sampling rate conversion between the 8Khz that thelinkbox uses and the 44.1 or 48 Khz sampling rate the CM108 chip actually supports in hardware results in an unacceptable amount of noise/clicking/buzzing being introduced.  Hence thelinkbox does it's own sampling rate conversion locally and opens the sound device @ 48Khz.  The DisableRateConversion variable disables the internal data rate conversion.
 
@@ -762,6 +728,19 @@ If the sound board input is connected directly to the discriminator of your rece
 
 ### DriverAudioOutDelay
 Undocumented. Used internally. linkbox/ports.cpp comment says...Added code to AudioInit to set DriverAudioOutDelay to 80 if it is specified in the port configuration file for non-CM108 devices.
+
+### DtmfEncodeDuration = 60
+### DtmfEncodePause = 60
+
+DtmfEncodeDuration and DtmfEncodePause provide DTMF encoder tuning.  Common for all ports.
+ITU spec requires that:
+
+	a. Tones with a duration less than 23 ms must be rejected.
+	b. Tones with a duration more than 40 ms must be accepted.
+	c. An interruption of more than 40 ms must be accepted as a pause.
+	d. An interruption of less than 10 ms must be tolerated.
+
+So Duration should be between 40 and 40+23 to ensure a decode and preclude a double decode. Default is 60 for both variables.
 
 ### Dtmf1stDigits = *#
 The Dtmf1stDigits variable defines which DTMF digits start a DTMF command sequence.  For command lists that start all command sequences with a common digit there is no point in muting audio for anything other than that digit.  By default all digits start a DTMF command sequence.
@@ -803,6 +782,15 @@ if(EnableDtmfCtcssFilter) { pDtmf = DtmfBuf; ApplyCtcssFilter(AudioInPtr,DtmfBuf
 ### EnableHamlib = 0
 Undocumented. Default is 0. Other than linkbox/configvars.cpp and linkbox/ports.h this variable is not used.
 
+### EnableRfPHG = 0
+
+Set this variable to send your transmitter power, antenna height and antenna gain in APRS packets sent via RF. 
+
+NB: The Kenwood D7 and D700 radios are confused by these values and they are not very readable to humans since each value is encoded into a single digit
+
+### GpioSysClassId
+Undocumented. linkbox/ports.cpp comment..."GpioSysClassId should be set (i.e. != -1) for TxKeyMethod 7"
+
 ### HalfDuplexRF = 0
 Set HalfDuplexRF if your RF link is half duplex.  This is prevent the transmitter from keying while you are talking. Default is 0.
 
@@ -841,6 +829,14 @@ Set this to the number of seconds between IDs.
 
 ### IdNoCTCSS = 0
 Undocumented. linkbox/ports.cpp logic seems to say enabling this variable mutes CTCSS for ID.
+
+### InfoFile
+
+Undocumented. Does not appear to be used.
+
+### InitPPData = 255
+
+Initial value to send to the parallel port at startup.  This is used to initialize the values of the parallel port bits that aren't mapped to PTT.  If this variable is not defined no initial value will be written to the parallel port.
 
 ### InvertCOS = 1
 Set this variable to invert the sense of the COS_Bit
@@ -974,6 +970,10 @@ The name of the serial device to use:
 	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
 	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
 
+### ShareIRLP_Port = 1
+
+Normally when using the IRLP parallel port interface (TxKeyMethod and RxCosMethod = 2) thelinkbox holds claim to the parallel port as long as it is running. If you want other programs to be able to access the parallel port while thelinkbox is running then set this variable.
+
 ### ToneBurstFreq = 1750
 Set the ToneBurstFreq variable to the toneburst frequency for this receiver.
 
@@ -1044,6 +1044,20 @@ Name of wave file containing voice ID.
 ### VoiceIDIdleTime = 15
 Number of seconds that the channel must have been idle before a Voice ID is played.
 
+### VoipDejitterDelay = 500
+
+The VoipDejitterDelay variable sets the amount of audio that is buffered on VoIP connections before being sent to sound card in milliseconds.  
+The propagation delay across the Internet from one location to another is not constant even for packets that are sent at almost the same time.  It is essential that there be some buffering of audio in VoIP applications to avoid audio dropouts when packets arrive late.  No or too little buffering causes dropouts and too much buffering causes unnecessary delays which become intrusive to normal conversations.
+
+The minimum amount of buffering is two packets.  The duration of audio contained an a single packet varies with the protocol and compression algorythm.  Here are some numbers:
+
+	RTP/GSM       - 80 milliseconds
+	RTP/ADPCM     - 121.5 milliseconds
+	SF/ADPCM      - 121.5 milliseconds
+	SF/GSM        - 200 milliseconds
+
+Default is 500.
+
 ### VoxHoldTime = 1250
 Specifies the number of milliseconds of an input level below the VoxThreshold before the vox unkeys the transmitter
 
@@ -1054,6 +1068,8 @@ This variable specifies the minimum input level to trip the Vox.
 Undocumented. Does not seem to be used.
 
 ## Other misc configuration variables
+
+Most of these variables are likley used for development or were not fully implemented.
 
 ### Debug = 0
 
