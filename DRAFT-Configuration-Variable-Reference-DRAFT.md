@@ -624,7 +624,7 @@ For example if you have your COS connected to an input on a USB audio dongle tha
 
 This is indicated by the line:
 
-# define KEY_VOLUMEUP 115
+	define KEY_VOLUMEUP 115
 
 in /usr/include/linux/input.h.
 
